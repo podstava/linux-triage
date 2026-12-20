@@ -28,3 +28,4 @@
 | MO | mem-oom |
 | ML | mem-leak |
 | MS | mem-swap |
+| CP | cpu-high |

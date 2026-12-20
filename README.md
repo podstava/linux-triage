@@ -53,6 +53,12 @@ Not sure where to start? → [methodology: the 60-second sweep](docs/methodology
 | Memory keeps growing | Used memory climbs for hours/days, ends in OOM or restart | [mem-leak](core/memory/mem-leak.md) | `mem-leak` |
 | Swap thrashing | Box is unusably slow, constant swap in/out, load through the roof | [mem-swap](core/memory/mem-swap.md) | `mem-swap` |
 
+### Core — CPU
+
+| Symptom | You see | Guide | Collector |
+|---|---|---|---|
+| High CPU / high load | Load above `nproc`, CPUs at 100%, high steal or softirq, a container slow while the host is idle | [cpu-high](core/cpu/cpu-high.md) | `cpu-high` |
+
 ### Modules (planned)
 
 - **nginx** — connection limits, 502/504, upstream & network-level exhaustion

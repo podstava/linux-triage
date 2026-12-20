@@ -40,3 +40,15 @@ for that exact command after the human has seen the warning. See [AGENTS.md](../
 | `vm.overcommit_memory=2` without calculating | "Prevent OOM" | Many apps fail to allocate at all | mem-oom |
 | `vm.panic_on_oom=1` | "Fail fast" | Whole host reboots instead of one process dying | mem-oom |
 | Nightly restart cron as "the fix" | "Solved" | It's a mitigation. Label it, keep the ticket open | mem-leak |
+
+## CPU
+
+| Command | Looks like | Actually | Seen in |
+|---|---|---|---|
+| `kill -9` the top process before looking at it | "Stop the spike" | Evidence gone; a restart loop brings it right back | cpu-high |
+| `renice -n -20` your application | "Give it priority" | Starves sshd, kernel helpers and monitoring; you lose the box | cpu-high |
+| Killing `ksoftirqd` / `kworker` / `kswapd` | "Stop the kernel hog" | Kernel threads are the messenger; find what makes them busy | cpu-high |
+| `mitigations=off` | "Get CPU back" | Opens a real security hole for a single-digit gain | cpu-high |
+| Removing all container CPU limits | "Stop throttling" | One noisy container then starves the whole host | cpu-high |
+| `cpulimit` / `SIGSTOP` loops on a service | "Throttle it" | Freezes it mid-request with locks held | cpu-high |
+| Raising `kernel.pid_max` / `ulimit -u` in a fork storm | "Allow more processes" | Lets the storm grow; find who forks | cpu-high |

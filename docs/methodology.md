@@ -73,6 +73,7 @@ Map the result to a symptom:
 | `Out of memory` / `oom-kill` in `dmesg` | [mem-oom](../core/memory/mem-oom.md) |
 | `si`/`so` constantly non-zero, high memory PSI | [mem-swap](../core/memory/mem-swap.md) |
 | Memory "available" shrinking over days | [mem-leak](../core/memory/mem-leak.md) |
+| `r` above `nproc`, `id` near 0, high cpu PSI, or high `st` | [cpu-high](../core/cpu/cpu-high.md) |
 
 ## 4. Narrow down to a process
 
